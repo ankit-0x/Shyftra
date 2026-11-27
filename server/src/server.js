@@ -26,6 +26,7 @@ import walletRouter from "./routes/wallet.js";
 import reviewsRouter from "./routes/reviews.js";
 import geocodeRouter from "./routes/geocode.js";
 import transactionsRouter from "./routes/transactions.js";
+import morgan from "morgan";
 
 import { moneyResponse } from "./middleware/moneyResponse.js";
 
@@ -39,6 +40,7 @@ let shuttingDown = false;
 // Middleware
 app.use(helmet());
 app.use(compression());
+app.use(morgan(process.env.NODE_ENV === "production" ? "tiny" : "dev"));
 app.use(cors({ origin: ALLOWED_ORIGIN, credentials: true }));
 
 // Razorpay's webhook needs the RAW body to verify its signature, so this
