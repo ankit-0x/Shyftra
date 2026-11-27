@@ -64,6 +64,7 @@ app.get("/api/health", (req, res) => {
     status: ok ? "ok" : "degraded",
     checks,
     timestamp: new Date().toISOString(),
+    uptime: Math.round(process.uptime())
   });
 });
 app.use("/api", moneyResponse);
