@@ -11,6 +11,7 @@ import AuthModal from "./components/AuthModal";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PageTransition from "./components/PageTransition";
 import ErrorBoundary from "./components/ErrorBoundary";
+import VoiceAssistant from "./components/voice/VoiceAssistant";
 
 import { fetchMe, clearAuth } from "./store/authSlice";
 import { useRole } from "./hooks/useRole";
@@ -384,6 +385,8 @@ function App() {
 
       <AuthModal />
 
+         {/* Voice assistant FAB: outside <Routes> so it persists across navigation. Guests get a limited public mode; the key remounts it on login/logout so no transcript carries over. */}
+      <VoiceAssistant key={user ? "member" : "guest"} isGuest={!user} />
       {/* ✅ NEW: Styled the toaster to match a modern UI */}
       <Toaster
         position="top-right"

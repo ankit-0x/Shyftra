@@ -26,6 +26,7 @@ import walletRouter from "./routes/wallet.js";
 import reviewsRouter from "./routes/reviews.js";
 import geocodeRouter from "./routes/geocode.js";
 import transactionsRouter from "./routes/transactions.js";
+import voiceRouter from "./routes/voice.js";
 import morgan from "morgan";
 
 import { moneyResponse } from "./middleware/moneyResponse.js";
@@ -82,6 +83,7 @@ app.use("/api/wallet", walletRouter);
 app.use("/api/transactions", transactionsRouter);
 app.use("/api/reviews", reviewsRouter);
 app.use("/api/geocode", geocodeRouter);
+app.use("/api/voice",voiceRouter);
 
 
 app.use((req, res) => res.status(404).json({ error: "Not found" }));
